@@ -1,4 +1,4 @@
-/** Names for screen readers. They are not part of the visible text, so they are not in content.json. */
+/** Text that is not visible on the page, so it is not in content.json: names for screen readers and the email subject. */
 export const labels = {
   nav: 'Folds',
   flap: 'Make the crane flap',
@@ -8,4 +8,5 @@ export const labels = {
   turnBack: (name: string) => `Turn ${name} back`,
   toDark: 'Switch to dark mode',
   toLight: 'Switch to light mode',
+  mailSubject: (from: string) => `A letter from ${from || 'your portfolio'}`,
 };

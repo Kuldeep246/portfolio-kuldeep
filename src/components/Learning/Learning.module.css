@@ -1,0 +1,108 @@
+.learning {
+  padding: 20px 80px 150px;
+}
+
+.strip {
+  display: flex;
+  margin-top: 64px;
+  padding: 0;
+  list-style: none;
+  filter: drop-shadow(5px 8px 5px rgba(0, 0, 0, 0.16));
+}
+
+.topic {
+  flex: 1.2 1 0;
+  min-width: 0;
+  height: 420px;
+  box-sizing: border-box;
+  overflow: hidden;
+  background: var(--paper2);
+  color: var(--ink);
+  transform: skewY(-4deg);
+  transition:
+    flex-grow 0.65s cubic-bezier(0.3, 0, 0.15, 1),
+    transform 0.65s cubic-bezier(0.3, 0, 0.15, 1);
+}
+
+.topic:nth-child(even) {
+  background: var(--paper);
+  transform: skewY(4deg);
+}
+
+.topic[data-open='true'] {
+  flex-grow: 4.2;
+  background: var(--red);
+  color: #fff;
+  transform: none;
+}
+
+.button {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font-family: var(--font);
+  text-align: left;
+  cursor: pointer;
+}
+
+/* Drawn inside, because the topic would cut off an outline around it */
+.button:focus-visible {
+  outline-offset: -11px;
+}
+
+.topic[data-open='true'] .button:focus-visible {
+  outline-color: #fff;
+}
+
+/* The title of a closed topic, written up the side */
+.spine {
+  position: absolute;
+  left: 34px;
+  bottom: 28px;
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+  font-size: 28px;
+  line-height: 1.1;
+  font-weight: 500;
+  white-space: nowrap;
+  opacity: 1;
+  transition: opacity 0.25s;
+}
+
+.title,
+.text {
+  position: absolute;
+  left: 30px;
+  width: 330px;
+  opacity: 0;
+}
+
+.title {
+  top: 28px;
+  font-size: 46px;
+  line-height: 1;
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  transition: opacity 0.35s 0.2s;
+}
+
+.text {
+  bottom: 30px;
+  font-size: 21px;
+  line-height: 1.4;
+  transition: opacity 0.35s 0.25s;
+}
+
+.topic[data-open='true'] .spine {
+  opacity: 0;
+}
+
+.topic[data-open='true'] .title,
+.topic[data-open='true'] .text {
+  opacity: 1;
+}

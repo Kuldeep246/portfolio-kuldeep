@@ -2,7 +2,7 @@
  * The paper in five folds, copied from the reference. Nine facets per stage, always in the same order,
  * each [[x1,y1, x2,y2, x3,y3, x4,y4], [r,g,b]] in a 600 x 600 box.
  */
-export type Facet = readonly [points: readonly number[], rgb: readonly number[]];
+export type Facet = readonly [points: readonly number[], rgb: readonly [r: number, g: number, b: number]];
 export type Stage = readonly Facet[];
 
 export const STAGES = {

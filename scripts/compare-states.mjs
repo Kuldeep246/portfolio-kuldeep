@@ -48,6 +48,16 @@ const clickAll = async (page, names) => {
 };
 const TURN_ALL = ['Turn over AI Prompt Guardrail', 'Turn over DocTalk', 'Turn over MedTrack'];
 
+/** Writes a letter and folds it, stopping after some frames. */
+const foldLetter = async (page, frames) => {
+  await scrollToSection(page, 'write', 0);
+  await page.locator('#msg').fill('Hello there');
+  await page.locator('#from').fill('A visitor');
+  await page.getByRole('button', { name: 'Fold and send' }).click();
+  await page.mouse.move(850, 100);
+  await step(page, frames);
+};
+
 const STATES = [
   { name: 'crane-breathing', layout: 'desktop', run: (page) => step(page, 90) },
   {
@@ -174,6 +184,81 @@ const STATES = [
       await page.getByRole('link', { name: 'Live site' }).hover();
       await step(page, 60);
     },
+  },
+  ...[1950, 2150, 2350, 2700].map((y) => ({
+    name: `skills-opening-${y}`,
+    settle: 1200, // the panels ease for 0.5s after the scroll
+    layout: 'desktop',
+    run: (page) => scrollTo(page, y),
+  })),
+  ...['light', 'dark'].map((theme) => ({
+    name: `skill-panel-hover-${theme}`,
+    layout: 'desktop',
+    theme,
+    settle: 900,
+    run: async (page) => {
+      await scrollToSection(page, 'skills', -20);
+      await page.mouse.move(560, 500);
+      await step(page, 2);
+    },
+  })),
+  ...[120, 300, 550].map((ms) => ({
+    name: `learning-opening-${ms}ms`,
+    layout: 'desktop',
+    run: async (page) => {
+      await scrollToSection(page, 'learning', 0);
+      await page.getByRole('button', { name: /Agents/ }).click();
+      await freezeAt(page, ms);
+    },
+  })),
+  ...['light', 'dark'].map((theme) => ({
+    name: `learning-topic-open-${theme}`,
+    layout: 'desktop',
+    theme,
+    settle: 1000,
+    run: async (page) => {
+      await scrollToSection(page, 'learning', 0);
+      await page.getByRole('button', { name: /Agents/ }).click();
+    },
+  })),
+  ...[1, 18, 45, 80, 110, 135, 160, 190, 215].flatMap((frames) =>
+    ['light', 'dark'].map((theme) => ({
+      name: `letter-folding-${frames}-${theme}`,
+      layout: 'desktop',
+      theme,
+      run: (page) => foldLetter(page, frames),
+    })),
+  ),
+  ...['light', 'dark'].map((theme) => ({
+    name: `letter-ready-${theme}`,
+    layout: 'desktop',
+    theme,
+    run: (page) => foldLetter(page, 240),
+  })),
+  {
+    name: 'letter-written',
+    layout: 'desktop',
+    run: async (page) => {
+      await foldLetter(page, 240);
+      await page.getByRole('button', { name: 'Write another' }).click();
+      await step(page, 2);
+    },
+  },
+  {
+    name: 'letter-empty-focuses-message',
+    layout: 'desktop',
+    run: async (page) => {
+      await scrollToSection(page, 'write', 0);
+      await page.getByRole('button', { name: 'Fold and send' }).click();
+      await page.mouse.move(850, 100);
+      await page.addStyleTag({ content: '*{caret-color:transparent!important}' });
+    },
+  },
+  {
+    name: 'letter-reduced-motion',
+    layout: 'desktop',
+    reducedMotion: 'reduce',
+    run: (page) => foldLetter(page, 2),
   },
 ];
 

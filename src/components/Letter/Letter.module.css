@@ -136,3 +136,39 @@
   font-family: var(--font);
   cursor: pointer;
 }
+
+@media (max-width: 899.98px) {
+  .letter {
+    width: 350px;
+    height: 350px;
+  }
+
+  .form {
+    padding: 24px;
+    gap: 9px;
+  }
+
+  .greeting {
+    font-size: 31px;
+  }
+
+  .field,
+  .send,
+  .doneText {
+    font-size: 18px;
+  }
+
+  .fromLabel,
+  .openEmail,
+  .again {
+    font-size: 16px;
+  }
+
+  .sent {
+    padding: 24px;
+  }
+
+  .doneHeading {
+    font-size: 34px;
+  }
+}

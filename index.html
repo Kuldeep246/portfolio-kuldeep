@@ -6,19 +6,12 @@
     <title>%TITLE%</title>
     <meta name="description" content="%DESCRIPTION%">
     <meta name="theme-color" content="#e4e4e2">
+    %SOCIAL_TAGS%
     <link rel="icon" href="/favicon.svg" type="image/svg+xml">
     <link rel="apple-touch-icon" href="/apple-touch-icon.png">
     <link rel="preload" href="/fonts/jost-variable.woff2" as="font" type="font/woff2" crossorigin>
-    <script>
-      // Sets the theme before the first paint, so it never flashes. See src/hooks/useTheme.ts.
-      (function () {
-        var saved = null;
-        try { saved = localStorage.getItem('one-sheet-theme'); } catch (e) {}
-        var dark = saved ? saved === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
-        document.documentElement.dataset.theme = dark ? 'dark' : 'light';
-        document.querySelector('meta[name="theme-color"]').content = dark ? '#181817' : '#e4e4e2';
-      })();
-    </script>
+    %THEME_SCRIPT%
+    %PERSON_DATA%
   </head>
   <body>
     <div id="root"></div>

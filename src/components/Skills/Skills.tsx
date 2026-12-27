@@ -1,11 +1,13 @@
 import { useRef } from 'react';
 import { content } from '../../content';
+import { usePhone } from '../../hooks/usePhone';
 import { SectionHeading } from '../SectionHeading/SectionHeading';
 import styles from './Skills.module.css';
 import { useFan } from './useFan';
 
 export function Skills() {
   const leaflet = useRef<HTMLDivElement>(null);
+  const phone = usePhone();
   useFan(leaflet);
 
   return (
@@ -15,9 +17,9 @@ export function Skills() {
         {content.skills.groups.map((group) => (
           <div key={group.title} className={styles.panel}>
             <h3 className={styles.title}>{group.title}</h3>
-            {group.items.map((item) => (
-              <p key={item} className={styles.item}>
-                {item}
+            {(phone ? [group.items.join(', ')] : group.items).map((line) => (
+              <p key={line} className={styles.item}>
+                {line}
               </p>
             ))}
           </div>

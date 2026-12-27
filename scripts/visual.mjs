@@ -38,11 +38,28 @@ export async function open(browser, url, { layout, theme = 'light', reducedMotio
   return { page, problems, close: () => context.close() };
 }
 
-/** Full-page shot the way the reference screenshots were taken: nav not sticky. */
+/**
+ * Full-page shot the way the reference screenshots were taken: nav not sticky.
+ * Playwright's own fullPage option briefly resizes the window. That re-runs the scaling and the 900px
+ * query in the page, and the shot can catch it halfway. So the page is shot in pieces, at a fixed size.
+ */
 export async function fullPage(page) {
-  await page.addStyleTag({ content: 'nav[aria-label="Folds"]{position:relative!important}' });
-  await page.waitForTimeout(300);
-  return page.screenshot({ fullPage: true });
+  await page.addStyleTag({ content: 'nav[aria-label="Folds"]{position:relative!important}html{scrollbar-width:none}' });
+  await page.waitForTimeout(500);
+  const { width, height, view } = await page.evaluate(() => ({
+    width: innerWidth,
+    height: document.documentElement.scrollHeight,
+    view: innerHeight,
+  }));
+  const out = new PNG({ width, height });
+  for (let y = 0; y < height; y += view) {
+    const top = Math.min(y, height - view);
+    await page.evaluate((t) => window.scrollTo({ top: t, behavior: 'instant' }), top);
+    await page.waitForTimeout(150);
+    const piece = PNG.sync.read(await page.screenshot());
+    PNG.bitblt(piece, out, 0, 0, width, view, 0, top);
+  }
+  return PNG.sync.write(out);
 }
 
 export const crop = (png, height) => {

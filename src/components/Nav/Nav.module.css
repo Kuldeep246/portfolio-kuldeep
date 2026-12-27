@@ -32,3 +32,41 @@
 .link[aria-current] {
   color: var(--redtext);
 }
+
+.theme {
+  margin-left: auto;
+  margin-right: -14px;
+}
+
+/* Makes the clickable area 44px tall without moving anything */
+.resume {
+  position: relative;
+}
+
+.resume::after {
+  content: '';
+  position: absolute;
+  inset: -9px 0;
+}
+
+@media (max-width: 899.98px) {
+  .nav,
+  .nav[data-scrolled='true'] {
+    height: auto;
+    margin-bottom: 0;
+    padding: 10px 8px 12px;
+    gap: 0;
+    justify-content: space-around;
+    align-items: stretch;
+    background: var(--paper);
+  }
+
+  .link {
+    flex-direction: column;
+    gap: 2px;
+    min-width: 60px;
+    min-height: 0;
+    font-size: 15px;
+    transition: none;
+  }
+}

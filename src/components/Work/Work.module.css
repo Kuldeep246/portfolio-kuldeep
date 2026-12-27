@@ -52,8 +52,10 @@
   color: var(--mute);
 }
 
-.degree {
-  margin-top: 10px;
+.education {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
 }
 
 .summary {
@@ -80,4 +82,57 @@
   margin-top: 6px;
   font-size: 18px;
   line-height: 1.5;
+}
+
+@media (max-width: 899.98px) {
+  .work {
+    margin-left: 0;
+    padding: 64px 20px;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 30px;
+  }
+
+  .column {
+    gap: 30px;
+  }
+
+  .intro {
+    font-size: 25px;
+    line-height: 1.35;
+    letter-spacing: normal;
+  }
+
+  .job {
+    gap: 10px;
+  }
+
+  .education {
+    gap: 4px;
+  }
+
+  .title {
+    font-size: 30px;
+    line-height: 1.15;
+  }
+
+  .date,
+  .summary {
+    font-size: 18px;
+  }
+
+  .points {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    margin-top: 8px;
+  }
+
+  .pointTitle {
+    font-size: 21px;
+  }
+
+  .pointText {
+    margin-top: 3px;
+    font-size: 17px;
+  }
 }

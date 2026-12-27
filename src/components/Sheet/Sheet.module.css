@@ -137,9 +137,17 @@
 }
 
 .link {
+  position: relative;
   padding: 8px 0;
   font-size: 19px;
   font-weight: 500;
+}
+
+/* Makes the clickable area at least 44px tall without moving anything */
+.link::after {
+  content: '';
+  position: absolute;
+  inset: -2px 0;
 }
 
 .stack {
@@ -214,4 +222,40 @@
 
 .sheet[data-main='true'] .stripText {
   font-size: 19px;
+}
+
+@media (max-width: 899.98px) {
+  .body {
+    padding: 28px 24px;
+  }
+
+  .about {
+    gap: 12px;
+  }
+
+  .name {
+    font-size: 40px;
+  }
+
+  .text,
+  .link {
+    font-size: 18px;
+  }
+
+  .stack {
+    max-width: 12em;
+    font-size: 16px;
+  }
+
+  .strips {
+    width: auto;
+  }
+
+  .strip {
+    padding: 12px 20px;
+  }
+
+  .stripTitle {
+    font-size: 23px;
+  }
 }

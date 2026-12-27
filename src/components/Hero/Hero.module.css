@@ -31,3 +31,51 @@
   font-size: 28px;
   line-height: 1.5;
 }
+
+.role a {
+  pointer-events: auto;
+}
+
+@media (max-width: 899.98px) {
+  .hero {
+    height: 682px;
+  }
+
+  .theme,
+  .resume {
+    position: absolute;
+    z-index: 2;
+    top: 14px;
+  }
+
+  .theme {
+    left: 11px;
+  }
+
+  .resume {
+    right: 20px;
+    padding: 10px 0;
+  }
+
+  .crane {
+    left: -6px;
+    top: 80px;
+    width: 402px;
+  }
+
+  .text {
+    left: 20px;
+    bottom: 34px;
+    gap: 14px;
+  }
+
+  .name {
+    font-size: 74px;
+    line-height: 0.92;
+    letter-spacing: -0.04em;
+  }
+
+  .role {
+    font-size: 21px;
+  }
+}

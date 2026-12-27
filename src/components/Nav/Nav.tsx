@@ -1,5 +1,6 @@
 import { navItems } from '../../content';
 import { useActiveNav } from '../../hooks/useActiveNav';
+import { usePhone } from '../../hooks/usePhone';
 import { labels } from '../../labels';
 import { Icon } from '../Icon/Icon';
 import { ResumeLink } from '../ResumeLink/ResumeLink';
@@ -9,6 +10,7 @@ import styles from './Nav.module.css';
 const HREFS = navItems.map((item) => item.href);
 
 export function Nav() {
+  const phone = usePhone();
   const { active, scrolled } = useActiveNav(HREFS);
 
   return (
@@ -24,8 +26,12 @@ export function Nav() {
           {item.label}
         </a>
       ))}
-      <ThemeButton />
-      <ResumeLink />
+      {!phone && (
+        <>
+          <ThemeButton className={styles.theme} />
+          <ResumeLink className={styles.resume} />
+        </>
+      )}
     </nav>
   );
 }

@@ -260,6 +260,67 @@ const STATES = [
     reducedMotion: 'reduce',
     run: (page) => foldLetter(page, 2),
   },
+  // Phone
+  { name: 'phone-crane-flapping', layout: 'phone', run: async (page) => { await step(page, 10); await flapButton(page).click(); await step(page, 40); } },
+  { name: 'phone-theme-switched', layout: 'phone', run: async (page) => { await page.getByRole('button', { name: 'Switch to dark mode' }).click(); await page.mouse.move(200, 500); await step(page, 30); } },
+  ...[250, 450, 1200].map((y) => ({ name: `phone-scrolled-${y}`, layout: 'phone', run: (page) => scrollTo(page, y) })),
+  ...['light', 'dark'].flatMap((theme) => [
+    {
+      name: `phone-sheets-turned-${theme}`,
+      layout: 'phone',
+      theme,
+      settle: 1300,
+      run: async (page) => {
+        await scrollToSection(page, 'projects', 0);
+        for (const name of TURN_ALL) await page.getByRole('button', { name }).evaluate((b) => b.click());
+        await page.mouse.move(5, 5);
+        await step(page, 60);
+      },
+    },
+    {
+      name: `phone-more-sheets-turned-${theme}`,
+      layout: 'phone',
+      theme,
+      settle: 1300,
+      run: async (page) => {
+        await scrollToSection(page, 'projects', 560);
+        for (const name of TURN_ALL) await page.getByRole('button', { name }).evaluate((b) => b.click());
+        await page.mouse.move(5, 5);
+        await step(page, 60);
+      },
+    },
+    {
+      name: `phone-topic-open-${theme}`,
+      layout: 'phone',
+      theme,
+      settle: 1000,
+      run: async (page) => {
+        await scrollToSection(page, 'learning', -80);
+        await page.getByRole('button', { name: /^RAG/ }).click();
+      },
+    },
+    ...[20, 60, 120, 170, 240].map((frames) => ({
+      name: `phone-letter-${frames}-${theme}`,
+      layout: 'phone',
+      theme,
+      run: async (page) => {
+        await scrollToSection(page, 'write', -100);
+        await page.locator('#msg').fill('Hello there');
+        await page.getByRole('button', { name: 'Fold and send' }).click();
+        await page.mouse.move(5, 700);
+        await step(page, frames);
+      },
+    })),
+  ]),
+  ...[150, 400].map((ms) => ({
+    name: `phone-topic-opening-${ms}ms`,
+    layout: 'phone',
+    run: async (page) => {
+      await scrollToSection(page, 'learning', -80);
+      await page.getByRole('button', { name: /^RAG/ }).click();
+      await freezeAt(page, ms);
+    },
+  })),
 ];
 
 const filter = process.argv[2] ?? '';

@@ -17,3 +17,9 @@
   height: auto;
   overflow: visible;
 }
+
+@media (max-width: 899.98px) {
+  .button {
+    cursor: default;
+  }
+}

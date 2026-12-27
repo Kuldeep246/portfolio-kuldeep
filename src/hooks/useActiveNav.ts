@@ -1,5 +1,5 @@
-import { useEffect, useState } from 'react';
-import { frameTask } from '../lib/frame';
+import { useCallback, useState } from 'react';
+import { useOnView } from './useOnView';
 import { usePage } from './usePage';
 
 /**
@@ -11,8 +11,8 @@ export function useActiveNav(hrefs: readonly string[]) {
   const [active, setActive] = useState(0);
   const [scrolled, setScrolled] = useState(false);
 
-  useEffect(() => {
-    const { wake, stop } = frameTask(() => {
+  useOnView(
+    useCallback(() => {
       let current = 0;
       hrefs.forEach((href, i) => {
         const section = document.getElementById(href.slice(1));
@@ -20,16 +20,8 @@ export function useActiveNav(hrefs: readonly string[]) {
       });
       setActive(current);
       setScrolled((page.current?.getBoundingClientRect().top ?? 0) < -60);
-    });
-    wake();
-    window.addEventListener('scroll', wake, { passive: true });
-    window.addEventListener('resize', wake);
-    return () => {
-      stop();
-      window.removeEventListener('scroll', wake);
-      window.removeEventListener('resize', wake);
-    };
-  }, [hrefs, page]);
+    }, [hrefs, page]),
+  );
 
   return { active, scrolled };
 }

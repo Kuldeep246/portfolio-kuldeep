@@ -52,6 +52,10 @@ h1, h2, h3, p, ul, ol, dl, dd {
   margin: 0;
 }
 
+section {
+  scroll-margin-top: 72px;
+}
+
 /* :where() keeps these weaker than any component class, like the inline styles in the reference */
 :where(a) {
   color: inherit;

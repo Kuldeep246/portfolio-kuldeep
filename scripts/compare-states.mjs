@@ -25,6 +25,29 @@ const manualFrames = () => {
 const step = (page, frames) => page.evaluate((n) => window.step(n), frames);
 const flapButton = (page) => page.getByRole('button', { name: 'Make the crane flap' });
 
+
+const scrollTo = async (page, y) => {
+  await page.evaluate((top) => window.scrollTo({ top, behavior: 'instant' }), y);
+  await page.waitForTimeout(100);
+  await step(page, 2);
+};
+const scrollToSection = async (page, id, offset = 0) =>
+  scrollTo(page, await page.evaluate(([i, o]) => document.getElementById(i).getBoundingClientRect().top + scrollY + o, [id, offset]));
+
+/** Freezes every CSS transition and animation at the same moment. */
+const freezeAt = (page, ms) =>
+  page.evaluate((t) => {
+    for (const a of document.getAnimations()) {
+      a.pause();
+      a.currentTime = t;
+    }
+  }, ms);
+
+const clickAll = async (page, names) => {
+  for (const name of names) await page.getByRole('button', { name }).click({ position: { x: 60, y: 60 } });
+};
+const TURN_ALL = ['Turn over AI Prompt Guardrail', 'Turn over DocTalk', 'Turn over MedTrack'];
+
 const STATES = [
   { name: 'crane-breathing', layout: 'desktop', run: (page) => step(page, 90) },
   {
@@ -80,6 +103,76 @@ const STATES = [
     run: async (page) => {
       await page.getByRole('link', { name: 'Resume' }).first().hover();
       await step(page, 5);
+    },
+  },
+  ...[300, 500, 570, 700, 850].map((y) => ({
+    name: `kite-unfolding-${y}`,
+    layout: 'desktop',
+    run: (page) => scrollTo(page, y),
+  })),
+  ...[10, 40, 120].map((frames) => ({
+    name: `corner-peeling-${frames}`,
+    layout: 'desktop',
+    run: async (page) => {
+      await scrollToSection(page, 'projects', 110);
+      await page.mouse.move(790, 800);
+      await step(page, frames);
+    },
+  })),
+  {
+    name: 'corner-peeling-small',
+    layout: 'desktop',
+    theme: 'dark',
+    run: async (page) => {
+      await scrollToSection(page, 'projects', 110);
+      await page.mouse.move(790, 800);
+      await step(page, 60);
+      await page.mouse.move(1330, 400);
+      await step(page, 15);
+    },
+  },
+  ...[150, 330, 430, 520, 800].map((ms) => ({
+    name: `sheet-turning-${ms}ms`,
+    layout: 'desktop',
+    run: async (page) => {
+      await scrollToSection(page, 'projects', 110);
+      await clickAll(page, TURN_ALL.slice(0, 1));
+      await step(page, 30);
+      await freezeAt(page, ms);
+    },
+  })),
+  ...['light', 'dark'].map((theme) => ({
+    name: `sheets-turned-over-${theme}`,
+    layout: 'desktop',
+    theme,
+    settle: 1300,
+    run: async (page) => {
+      await scrollToSection(page, 'projects', 110);
+      await clickAll(page, TURN_ALL);
+      await page.mouse.move(700, 60);
+      await step(page, 80);
+    },
+  })),
+  {
+    name: 'sheet-turned-back',
+    layout: 'desktop',
+    settle: 1300,
+    run: async (page) => {
+      await scrollToSection(page, 'projects', 110);
+      await clickAll(page, TURN_ALL);
+      await page.waitForTimeout(1200);
+      await clickAll(page, ['Turn DocTalk back']);
+      await page.mouse.move(700, 60);
+      await step(page, 80);
+    },
+  },
+  {
+    name: 'project-link-hover',
+    layout: 'desktop',
+    run: async (page) => {
+      await scrollToSection(page, 'projects', 110);
+      await page.getByRole('link', { name: 'Live site' }).hover();
+      await step(page, 60);
     },
   },
 ];

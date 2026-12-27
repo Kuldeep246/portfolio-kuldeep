@@ -1,0 +1,217 @@
+.sheet {
+  position: relative;
+  width: var(--w);
+  height: var(--h);
+  perspective: 2400px;
+}
+
+.shade {
+  position: absolute;
+  inset: 14px 0 -8px 8px;
+  background: #000;
+  opacity: 0.15;
+  filter: blur(6px);
+}
+
+/* The shadow narrows halfway through a turn. Two equal animations, so each turn restarts it. */
+.sheet[data-turned='true'] .shade {
+  animation: narrow-over 0.95s ease-in-out;
+}
+
+.sheet[data-turned='false'] .shade {
+  animation: narrow-back 0.95s ease-in-out;
+}
+
+@keyframes narrow-over {
+  45% {
+    transform: scaleX(0.06);
+    opacity: 0.05;
+  }
+}
+
+@keyframes narrow-back {
+  45% {
+    transform: scaleX(0.06);
+    opacity: 0.05;
+  }
+}
+
+.card {
+  position: absolute;
+  inset: 0;
+  transform-style: preserve-3d;
+  transform: rotateY(0deg);
+  transition: transform 0.95s cubic-bezier(0.45, 0.05, 0.2, 1);
+}
+
+.sheet[data-turned='true'] .card {
+  transform: rotateY(180deg);
+}
+
+.side {
+  position: absolute;
+  inset: 0;
+  backface-visibility: hidden;
+  transition: visibility 0.45s;
+}
+
+/* The hidden side is really hidden, so Tab skips it. */
+.front {
+  color: var(--ink);
+  transform: rotateY(0deg);
+  visibility: visible;
+}
+
+.back {
+  color: #fff;
+  transform: rotateY(180deg);
+  visibility: hidden;
+}
+
+.sheet[data-turned='true'] .front {
+  visibility: hidden;
+}
+
+.sheet[data-turned='true'] .back {
+  visibility: visible;
+}
+
+.paper {
+  position: absolute;
+  left: 0;
+  top: 0;
+  display: block;
+  overflow: visible;
+}
+
+.cornerText {
+  font-family: Jost, Futura, sans-serif;
+  font-size: 22px;
+  font-weight: 500;
+}
+
+.corner {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: var(--corner-size);
+  height: var(--corner-size);
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+}
+
+.body {
+  position: relative;
+  box-sizing: border-box;
+  width: 100%;
+  height: 100%;
+  padding: 36px 42px;
+}
+
+.about {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.name,
+.backHeading {
+  font-size: 56px;
+  line-height: 1;
+  font-weight: 500;
+  letter-spacing: -0.025em;
+}
+
+.text {
+  max-width: 24em;
+  font-size: 20px;
+  line-height: 1.5;
+}
+
+.links {
+  display: flex;
+  gap: 24px;
+}
+
+.link {
+  padding: 8px 0;
+  font-size: 19px;
+  font-weight: 500;
+}
+
+.stack {
+  max-width: 17em;
+  margin-top: auto;
+  font-size: 18px;
+  line-height: 1.5;
+  color: var(--mute);
+}
+
+.strips {
+  width: 285px;
+}
+
+.list {
+  list-style: none;
+  padding: 0;
+  margin: 0 10px;
+}
+
+.strip {
+  padding: 11px 20px;
+  background: var(--strip1);
+  transform: skewX(-3deg);
+}
+
+.strip:nth-child(even) {
+  background: var(--strip2);
+  transform: skewX(3deg);
+}
+
+.stripTitle {
+  display: block;
+  font-size: 22px;
+  line-height: 1.2;
+  font-weight: 500;
+}
+
+.stripText {
+  font-size: 17px;
+  line-height: 1.4;
+}
+
+/* The big sheet */
+.sheet[data-main='true'] .body {
+  padding: 56px 60px;
+}
+
+.sheet[data-main='true'] .name {
+  font-size: 104px;
+}
+
+.sheet[data-main='true'] .text {
+  font-size: 24px;
+}
+
+.backHeading {
+  margin-bottom: 34px;
+}
+
+.sheet[data-main='true'] .strips {
+  width: 410px;
+}
+
+.sheet[data-main='true'] .strip {
+  padding: 17px 28px;
+}
+
+.sheet[data-main='true'] .stripTitle {
+  font-size: 27px;
+}
+
+.sheet[data-main='true'] .stripText {
+  font-size: 19px;
+}

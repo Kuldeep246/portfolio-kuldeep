@@ -1,0 +1,18 @@
+.projects {
+  position: relative;
+  padding: 40px 80px 130px;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: 780px 460px;
+  gap: 40px;
+  margin-top: 34px;
+}
+
+.side {
+  display: flex;
+  flex-direction: column;
+  gap: 46px;
+  margin-top: -58px;
+}

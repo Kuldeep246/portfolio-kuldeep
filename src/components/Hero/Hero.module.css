@@ -1,0 +1,33 @@
+.hero {
+  position: relative;
+  height: 900px;
+}
+
+.crane {
+  position: absolute;
+  left: 500px;
+  top: 92px;
+  width: 880px;
+}
+
+.text {
+  position: absolute;
+  left: 80px;
+  bottom: 72px;
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+  pointer-events: none;
+}
+
+.name {
+  font-size: 148px;
+  line-height: 0.9;
+  font-weight: 500;
+  letter-spacing: -0.045em;
+}
+
+.role {
+  font-size: 28px;
+  line-height: 1.5;
+}

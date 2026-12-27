@@ -1,0 +1,14 @@
+.page {
+  position: relative;
+  width: 1440px;
+  margin: 0 auto;
+  background: radial-gradient(circle, var(--dot) 1.3px, transparent 1.8px) 0 0 / 32px 32px var(--bg);
+  color: var(--ink);
+  color-scheme: light;
+  font-family: var(--font);
+  overflow: clip;
+}
+
+:root[data-theme='dark'] .page {
+  color-scheme: dark;
+}

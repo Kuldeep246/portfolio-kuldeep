@@ -1,0 +1,86 @@
+@font-face {
+  font-family: 'Jost';
+  src: url('/fonts/jost-variable.woff2') format('woff2');
+  font-weight: 100 900;
+}
+
+:root {
+  --bg: #e4e4e2;
+  --dot: #c8c7c3;
+  --ink: #161616;
+  --on: #ffffff;
+  --mute: #55534f;
+  --rule: #a5a39f;
+  --paper: #ffffff;
+  --paper2: #dcdbd8;
+  --crease: #c4c2be;
+  --redtext: #b92612;
+
+  /* The same in both modes */
+  --red: #d5301a;
+  --corner: #e4482f;
+  --strip1: #df442c;
+  --strip2: #b52410;
+
+  --font: Jost, Futura, 'Century Gothic', sans-serif;
+}
+
+:root[data-theme='dark'] {
+  --bg: #181817;
+  --dot: #34332f;
+  --ink: #f1f0ed;
+  --on: #161616;
+  --mute: #b3b0a9;
+  --rule: #5d5b56;
+  --paper: #2d2d2b;
+  --paper2: #232322;
+  --crease: #4a4945;
+  --redtext: #ff8a73;
+}
+
+html {
+  background: var(--bg);
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+}
+
+h1, h2, h3, p, ul, ol, dl, dd {
+  margin: 0;
+}
+
+/* :where() keeps these weaker than any component class, like the inline styles in the reference */
+:where(a) {
+  color: inherit;
+}
+
+:where(a:hover) {
+  color: var(--redtext);
+}
+
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible {
+  outline: 3px solid var(--red);
+  outline-offset: 4px;
+}
+
+::placeholder {
+  color: var(--mute);
+  opacity: 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  * {
+    transition-duration: 0.01s !important;
+    animation: none !important;
+  }
+}

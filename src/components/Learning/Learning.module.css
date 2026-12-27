@@ -70,7 +70,7 @@
   bottom: 28px;
   writing-mode: vertical-rl;
   transform: rotate(180deg);
-  font-size: 28px;
+  font-size: 26px;
   line-height: 1.1;
   font-weight: 500;
   white-space: nowrap;
@@ -88,7 +88,7 @@
 
 .title {
   top: 28px;
-  font-size: 46px;
+  font-size: 44px;
   line-height: 1;
   font-weight: 500;
   letter-spacing: -0.02em;
@@ -97,7 +97,7 @@
 
 .text {
   bottom: 30px;
-  font-size: 21px;
+  font-size: 19px;
   line-height: 1.4;
   transition: opacity 0.35s 0.25s;
 }
@@ -160,7 +160,7 @@
   }
 
   .title {
-    font-size: 22px;
+    font-size: 20px;
     line-height: 1.2;
     letter-spacing: normal;
     opacity: 1;
@@ -168,12 +168,12 @@
   }
 
   .topic[data-open='true'] .title {
-    font-size: 34px;
+    font-size: 32px;
   }
 
   .text {
     margin-top: 16px;
-    font-size: 18px;
+    font-size: 16px;
     transition: opacity 0.3s 0.15s;
   }
 }

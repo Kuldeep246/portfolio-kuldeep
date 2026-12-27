@@ -14,7 +14,7 @@
 }
 
 .intro {
-  font-size: 38px;
+  font-size: 36px;
   line-height: 1.32;
   letter-spacing: -0.015em;
 }
@@ -33,21 +33,21 @@
 }
 
 .title {
-  font-size: 38px;
+  font-size: 36px;
   line-height: 1.1;
   font-weight: 500;
   letter-spacing: -0.025em;
 }
 
 .date {
-  font-size: 20px;
+  font-size: 18px;
   line-height: 1.5;
   font-weight: 500;
   color: var(--redtext);
 }
 
 .detail {
-  font-size: 20px;
+  font-size: 18px;
   line-height: 1.5;
   color: var(--mute);
 }
@@ -60,7 +60,7 @@
 
 .summary {
   max-width: 34em;
-  font-size: 23px;
+  font-size: 21px;
   line-height: 1.5;
 }
 
@@ -72,7 +72,7 @@
 }
 
 .pointTitle {
-  font-size: 23px;
+  font-size: 21px;
   line-height: 1.2;
   font-weight: 500;
   letter-spacing: -0.025em;
@@ -80,7 +80,7 @@
 
 .pointText {
   margin-top: 6px;
-  font-size: 18px;
+  font-size: 16px;
   line-height: 1.5;
 }
 
@@ -97,7 +97,7 @@
   }
 
   .intro {
-    font-size: 25px;
+    font-size: 23px;
     line-height: 1.35;
     letter-spacing: normal;
   }
@@ -111,13 +111,13 @@
   }
 
   .title {
-    font-size: 30px;
+    font-size: 28px;
     line-height: 1.15;
   }
 
   .date,
   .summary {
-    font-size: 18px;
+    font-size: 16px;
   }
 
   .points {
@@ -128,11 +128,11 @@
   }
 
   .pointTitle {
-    font-size: 21px;
+    font-size: 19px;
   }
 
   .pointText {
     margin-top: 3px;
-    font-size: 17px;
+    font-size: 15px;
   }
 }

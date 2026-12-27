@@ -26,7 +26,7 @@
 }
 
 .greeting {
-  font-size: 41px;
+  font-size: 39px;
   line-height: 1;
   font-weight: 500;
   letter-spacing: -0.02em;
@@ -42,7 +42,7 @@
   background: none;
   color: var(--ink);
   font-family: var(--font);
-  font-size: 24px;
+  font-size: 22px;
 }
 
 .message {
@@ -52,7 +52,7 @@
 }
 
 .fromLabel {
-  font-size: 21px;
+  font-size: 19px;
 }
 
 .send {
@@ -63,7 +63,7 @@
   background: var(--red);
   color: #fff;
   font-family: var(--font);
-  font-size: 24px;
+  font-size: 22px;
   font-weight: 500;
   cursor: pointer;
 }
@@ -96,14 +96,14 @@
 }
 
 .doneHeading {
-  font-size: 46px;
+  font-size: 44px;
   line-height: 1.05;
   font-weight: 500;
   letter-spacing: -0.02em;
 }
 
 .doneText {
-  font-size: 24px;
+  font-size: 22px;
   line-height: 1.45;
 }
 
@@ -117,7 +117,7 @@
 .again {
   min-height: 52px;
   padding: 0 24px;
-  font-size: 22px;
+  font-size: 20px;
   font-weight: 500;
 }
 
@@ -149,19 +149,23 @@
   }
 
   .greeting {
-    font-size: 31px;
+    font-size: 29px;
   }
 
-  .field,
   .send,
   .doneText {
-    font-size: 18px;
+    font-size: 16px;
+  }
+
+  /* Never under 16px on the screen, or an iPhone zooms in when you tap the field */
+  .field {
+    font-size: max(16px, calc(16px / var(--zoom, 1)));
   }
 
   .fromLabel,
   .openEmail,
   .again {
-    font-size: 16px;
+    font-size: 14px;
   }
 
   .sent {
@@ -169,6 +173,6 @@
   }
 
   .doneHeading {
-    font-size: 34px;
+    font-size: 32px;
   }
 }

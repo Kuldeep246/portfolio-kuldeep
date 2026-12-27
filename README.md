@@ -39,10 +39,16 @@ Unknown addresses show `404.html`. Work happens on `development`; `main` is what
 
 ## Check it against the design
 
+The site follows the reference design with two changes, both on purpose:
+
+- All text is 2px smaller.
+- The first screen is as tall as the window, up to the drawn height, so the name and the role are in view when the site opens. The crane gets smaller when the window is short.
+
+The checks take the 2px off the reference too, so anything they report is a mistake.
 The design files are kept out of git. With `kuldeep-portfolio/` in place, and `npm run build && npm run preview` running:
 
 ```sh
 npx playwright install chromium   # once
-npm run check:full      # full pages against the reference screenshots
-npm run check:states    # animations, turned sheets and the letter against the reference page
+npm run check:full      # full pages, light and dark
+npm run check:states    # animations, turned sheets and the letter
 ```

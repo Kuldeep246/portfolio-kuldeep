@@ -1,7 +1,7 @@
 // Shared helpers for the visual checks. Dev only, never part of the built site.
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
-import { fileURLToPath, pathToFileURL } from 'node:url';
+import { fileURLToPath } from 'node:url';
 import pixelmatch from 'pixelmatch';
 import { chromium } from 'playwright';
 import { PNG } from 'pngjs';
@@ -10,15 +10,37 @@ const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 export const DESIGN = resolve(root, 'kuldeep-portfolio/design');
 export const OUT = resolve(root, 'test-results');
 export const SITE = process.env.SITE ?? 'http://localhost:4173/';
-export const referenceUrl = (layout) => pathToFileURL(resolve(DESIGN, `reference/${layout}.html`)).href;
+
+/**
+ * The site's text is 2px smaller than in the reference, everywhere. So the reference is served with the
+ * same change, and any difference that is left is a mistake.
+ */
+const TEXT_SMALLER_BY = 2;
+const REFERENCE = 'http://reference.test/';
+export const referenceUrl = (layout) => `${REFERENCE}design/reference/${layout}.html`;
+
+const smaller = (_, before, size, after) => `${before}${size - TEXT_SMALLER_BY}${after}`;
+const TYPES = { html: 'text/html', js: 'text/javascript', woff2: 'font/woff2' };
+
+async function serveReference(route) {
+  const file = resolve(DESIGN, '..', new URL(route.request().url()).pathname.slice(1));
+  const type = TYPES[file.split('.').pop()];
+  if (!type) return route.fulfill({ status: 404 });
+  if (type === 'font/woff2') return route.fulfill({ body: readFileSync(file), contentType: type });
+  const body = readFileSync(file, 'utf8')
+    .replace(/(font-size: )(\d+)(px)/g, smaller)
+    .replace(/(font-size=")(\d+)(")/g, smaller)
+    .replace("'34px' : '22px'", `'${34 - TEXT_SMALLER_BY}px' : '${22 - TEXT_SMALLER_BY}px'`);
+  return route.fulfill({ body, contentType: `${type}; charset=utf-8` });
+}
 
 export const VIEWPORTS = {
   desktop: { width: 1440, height: 900 },
   phone: { width: 390, height: 844 },
 };
 
-// Unhinted, grey-smoothed text, as in the reference screenshots. Without these flags even the
-// reference HTML differs from its own screenshots by up to 2.4%; with them, by 0.01%.
+// Unhinted, grey-smoothed text, as in design/screenshots. Without these flags even the reference
+// HTML differs from its own screenshots by up to 2.4%; with them, by 0.01%.
 export const launch = () => chromium.launch({ args: ['--font-render-hinting=none', '--disable-lcd-text'] });
 
 export async function open(browser, url, { layout, theme = 'light', reducedMotion = 'reduce', init } = {}) {
@@ -28,6 +50,7 @@ export async function open(browser, url, { layout, theme = 'light', reducedMotio
     reducedMotion,
     deviceScaleFactor: 1,
   });
+  await context.route(`${REFERENCE}**`, serveReference);
   const page = await context.newPage();
   const problems = [];
   page.on('console', (m) => ['error', 'warning'].includes(m.type()) && problems.push(m.text()));
@@ -83,5 +106,3 @@ export function compare(name, oursBuffer, theirsBuffer, { height = Infinity, thr
   writeFileSync(resolve(OUT, `${name}.diff.png`), PNG.sync.write(diff));
   return { size: `${ours.width}x${ours.height}`, pixels, percent: (pixels / (ours.width * ours.height)) * 100 };
 }
-
-export const screenshot = (file) => readFileSync(resolve(DESIGN, 'screenshots', file));

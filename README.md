@@ -43,9 +43,9 @@ The site follows the reference design with three changes, all on purpose:
 
 - All text is 2px smaller.
 - The first screen is as tall as the window, up to the drawn height, so the name and the role are in view when the site opens. The crane gets smaller when the window is short.
-- After the letter is folded, computers also get an "Open Gmail" button. "Open my email" is a `mailto:` link, which does nothing when no email app is set up.
+- After the letter is folded, computers get an "Open Gmail" button instead of "Open my email". That one is a `mailto:` link, which does nothing when no email app is set up. Phones keep it, and so do letters too long for a Gmail link.
 
-The checks take the 2px off the reference too and hide the Gmail button, so anything they report is a mistake.
+The checks take the 2px off the reference too and swap the Gmail button back, so anything they report is a mistake.
 The design files are kept out of git. With `kuldeep-portfolio/` in place, and `npm run build && npm run preview` running:
 
 ```sh

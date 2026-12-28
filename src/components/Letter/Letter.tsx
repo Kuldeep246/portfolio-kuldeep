@@ -8,7 +8,7 @@ import styles from './Letter.module.css';
 import { LetterPaper } from './LetterPaper';
 import { useFlight } from './useFlight';
 
-/** Gmail answers with an error page when the address is longer than about 8000 characters. */
+/** Gmail answers with an error page when the address is longer than about 8000 characters. Then the mailto link is shown. */
 const GMAIL_LIMIT = 7000;
 
 export function Letter() {

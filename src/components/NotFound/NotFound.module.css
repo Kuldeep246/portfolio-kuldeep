@@ -1,0 +1,11 @@
+/* Fills the window. The page is scaled, so its own 100vh is not the window's. */
+.main {
+  min-height: calc(100vh / var(--zoom, 1));
+}
+
+.home {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-weight: 500;
+}

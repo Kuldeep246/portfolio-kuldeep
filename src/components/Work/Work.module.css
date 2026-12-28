@@ -1,0 +1,138 @@
+.work {
+  padding: 110px 80px 120px;
+  margin-left: -60px;
+  display: grid;
+  grid-template-columns: 430px minmax(0, 1fr);
+  gap: 60px;
+  align-items: center;
+}
+
+.column {
+  display: flex;
+  flex-direction: column;
+  gap: 44px;
+}
+
+.intro {
+  font-size: 36px;
+  line-height: 1.32;
+  letter-spacing: -0.015em;
+}
+
+.job {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.row {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 24px;
+}
+
+.title {
+  font-size: 36px;
+  line-height: 1.1;
+  font-weight: 500;
+  letter-spacing: -0.025em;
+}
+
+.date {
+  font-size: 18px;
+  line-height: 1.5;
+  font-weight: 500;
+  color: var(--redtext);
+}
+
+.detail {
+  font-size: 18px;
+  line-height: 1.5;
+  color: var(--mute);
+}
+
+.education {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.summary {
+  max-width: 34em;
+  font-size: 21px;
+  line-height: 1.5;
+}
+
+.points {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 36px;
+  margin-top: 18px;
+}
+
+.pointTitle {
+  font-size: 21px;
+  line-height: 1.2;
+  font-weight: 500;
+  letter-spacing: -0.025em;
+}
+
+.pointText {
+  margin-top: 6px;
+  font-size: 16px;
+  line-height: 1.5;
+}
+
+@media (max-width: 899.98px) {
+  .work {
+    margin-left: 0;
+    padding: 64px 20px;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 30px;
+  }
+
+  .column {
+    gap: 30px;
+  }
+
+  .intro {
+    font-size: 23px;
+    line-height: 1.35;
+    letter-spacing: normal;
+  }
+
+  .job {
+    gap: 10px;
+  }
+
+  .education {
+    gap: 4px;
+  }
+
+  .title {
+    font-size: 28px;
+    line-height: 1.15;
+  }
+
+  .date,
+  .summary {
+    font-size: 16px;
+  }
+
+  .points {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    margin-top: 8px;
+  }
+
+  .pointTitle {
+    font-size: 19px;
+  }
+
+  .pointText {
+    margin-top: 3px;
+    font-size: 15px;
+  }
+}

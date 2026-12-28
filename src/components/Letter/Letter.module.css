@@ -1,0 +1,193 @@
+.letter {
+  position: relative;
+  width: 720px;
+  height: 720px;
+}
+
+.letter:not([data-step='write']) .write {
+  visibility: hidden;
+}
+
+.paper {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+.form {
+  position: absolute;
+  inset: 0;
+  box-sizing: border-box;
+  padding: 64px;
+  display: flex;
+  flex-direction: column;
+  gap: 23px;
+}
+
+.greeting {
+  font-size: 39px;
+  line-height: 1;
+  font-weight: 500;
+  letter-spacing: -0.02em;
+}
+
+.field {
+  box-sizing: border-box;
+  width: 100%;
+  padding: 8px 0;
+  border: 0;
+  border-bottom: 2px solid var(--ink);
+  border-radius: 0;
+  background: none;
+  color: var(--ink);
+  font-family: var(--font);
+  font-size: 22px;
+}
+
+.message {
+  flex: 1 1 0;
+  resize: none;
+  line-height: 1.5;
+}
+
+.fromLabel {
+  font-size: 19px;
+}
+
+.send {
+  align-self: flex-start;
+  min-height: 54px;
+  padding: 0 28px;
+  border: 0;
+  background: var(--red);
+  color: #fff;
+  font-family: var(--font);
+  font-size: 22px;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.flying {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  visibility: hidden;
+}
+
+.letter[data-step='fold'] .flying {
+  visibility: visible;
+}
+
+.sent {
+  position: absolute;
+  inset: 0;
+  box-sizing: border-box;
+  padding: 64px;
+  display: none;
+  flex-direction: column;
+  justify-content: center;
+  gap: 18px;
+  border: 2px dashed var(--rule);
+}
+
+.letter[data-step='sent'] .sent {
+  display: flex;
+}
+
+.doneHeading {
+  font-size: 44px;
+  line-height: 1.05;
+  font-weight: 500;
+  letter-spacing: -0.02em;
+}
+
+.doneText {
+  font-size: 22px;
+  line-height: 1.45;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.openEmail,
+.again {
+  min-height: 52px;
+  padding: 0 24px;
+  font-size: 20px;
+  font-weight: 500;
+}
+
+.openEmail {
+  display: inline-flex;
+  align-items: center;
+  background: var(--ink);
+  color: var(--on);
+  text-decoration: none;
+}
+
+/* Phones open their mail app. Computers open Gmail: with no email app set up, a mailto link does nothing. */
+.openGmail {
+  display: none;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .openGmail {
+    display: inline-flex;
+  }
+
+  .openGmail + .openEmail {
+    display: none;
+  }
+}
+
+.again {
+  border: 2px solid var(--ink);
+  background: none;
+  color: var(--ink);
+  font-family: var(--font);
+  cursor: pointer;
+}
+
+@media (max-width: 899.98px) {
+  .letter {
+    width: 350px;
+    height: 350px;
+  }
+
+  .form {
+    padding: 24px;
+    gap: 9px;
+  }
+
+  .greeting {
+    font-size: 29px;
+  }
+
+  .send,
+  .doneText {
+    font-size: 16px;
+  }
+
+  /* Never under 16px on the screen, or an iPhone zooms in when you tap the field */
+  .field {
+    font-size: max(16px, calc(16px / var(--zoom, 1)));
+  }
+
+  .fromLabel,
+  .openEmail,
+  .again {
+    font-size: 14px;
+  }
+
+  .sent {
+    padding: 24px;
+  }
+
+  .doneHeading {
+    font-size: 32px;
+  }
+}

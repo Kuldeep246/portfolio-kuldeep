@@ -1,0 +1,128 @@
+{
+  "meta": {
+    "title": "Kuldeep Singh, software engineer in Bengaluru",
+    "description": "Software engineer at Rayvector Technologies in Bengaluru. Real-time vision pipelines in C++, web products and AI tools.",
+    "url": "",
+    "ogImage": "/og.png"
+  },
+  "profile": {
+    "firstName": "Kuldeep",
+    "lastName": "Singh",
+    "role": "Software engineer, Bengaluru",
+    "intro": "I joined Rayvector as an intern in July 2025 and stayed on. Most days I write C++ that has to keep up with live video. Before that I built web products, one of them with paid plans.",
+    "email": "kuldeepgurjar2468@gmail.com",
+    "resume": "/resume.pdf"
+  },
+  "nav": [
+    { "label": "Hello", "href": "#top", "icon": "crane" },
+    { "label": "Work", "href": "#work", "icon": "kite" },
+    { "label": "Projects", "href": "#projects", "icon": "square" },
+    { "label": "Skills", "href": "#skills", "icon": "triangle" },
+    { "label": "Write", "href": "#write", "icon": "flat" }
+  ],
+  "resumeLabel": "Resume",
+  "work": {
+    "company": "Rayvector Technologies",
+    "title": "Software Engineer",
+    "dates": "July 2025 to now",
+    "summary": "I work on real-time vision pipelines: GStreamer brings the video in, TensorRT runs the models, and my code turns the detections into results.",
+    "points": [
+      { "title": "Messaging", "text": "Services talk over ZeroMQ pub/sub, so alerts show up straight away." },
+      { "title": "Data", "text": "Added TimescaleDB to PostgreSQL for the heavy time-series tables." },
+      { "title": "Monitoring", "text": "Wrote a C++ service that tracks resource use and performance." }
+    ]
+  },
+  "education": {
+    "short": "RGIPT",
+    "degree": "B.Tech Computer Science",
+    "institute": "Rajiv Gandhi Institute of Petroleum Technology",
+    "date": "June 2025"
+  },
+  "projects": {
+    "heading": "Projects",
+    "turnOver": "Turn over",
+    "turnBack": "Turn back",
+    "items": [
+      {
+        "name": "AI Prompt Guardrail",
+        "text": "Checks a prompt before it reaches ChatGPT, Claude or Gemini. Secrets, card numbers and personal data are caught on your own machine, then masked or blocked.",
+        "stack": "TypeScript, Manifest V3, ONNX",
+        "links": [],
+        "backHeading": "How it checks a prompt",
+        "back": [
+          { "title": "Pause", "text": "Sending is held for a moment" },
+          { "title": "Rules", "text": "Keys, cards, IDs and emails" },
+          { "title": "Classifier", "text": "A small local model, in progress" },
+          { "title": "Verdict", "text": "Allow, warn, mask or block" }
+        ]
+      },
+      {
+        "name": "DocTalk",
+        "text": "Upload a PDF and ask it questions. I built it in March 2024, with Stripe for the Pro plan.",
+        "stack": "Next.js, tRPC, Prisma, OpenAI, Pinecone",
+        "links": [{ "label": "Code", "href": "https://github.com/Kuldeep246/DocTalk" }],
+        "back": [
+          { "title": "tRPC", "text": "One set of types from server to browser" },
+          { "title": "Pinecone", "text": "Semantic search over the PDF" },
+          { "title": "Stripe", "text": "Payments for the Pro plan" }
+        ]
+      },
+      {
+        "name": "MedTrack",
+        "text": "Patient records for healthcare providers, with AI summaries of long histories. Built in September 2024.",
+        "stack": "TypeScript, Next.js, Prisma, Docker, Auth.js",
+        "links": [
+          { "label": "Code", "href": "https://github.com/Kuldeep246/MedTrack" },
+          { "label": "Live site", "href": "https://med-track-xyz.vercel.app/" }
+        ],
+        "back": [
+          { "title": "Auth.js", "text": "Login, and who can see which record" },
+          { "title": "Summaries", "text": "Long histories made short enough to read" },
+          { "title": "Docker", "text": "The whole app runs in a container" }
+        ]
+      }
+    ]
+  },
+  "skills": {
+    "heading": "Skills",
+    "groups": [
+      { "title": "Languages", "items": ["C++", "JavaScript", "TypeScript", "Python"] },
+      { "title": "Backend", "items": ["Node.js", "Express", "ZeroMQ"] },
+      { "title": "Data", "items": ["PostgreSQL", "MongoDB", "Pinecone"] },
+      { "title": "Also", "items": ["GStreamer", "TensorRT", "React", "Linux", "Git"] }
+    ]
+  },
+  "learning": {
+    "heading": "Learning now",
+    "topics": [
+      { "title": "AI engineering", "text": "At work I run vision models with TensorRT. Now I’m learning to build with language models too." },
+      { "title": "How LLMs work", "text": "Tokens, attention, sampling." },
+      { "title": "RAG", "text": "Chunking, embeddings, retrieval, reranking." },
+      { "title": "Agents", "text": "Tool calls, planning, memory." },
+      { "title": "Evals", "text": "Test sets, graders, regression checks." },
+      { "title": "Inference", "text": "KV cache, batching, quantization." },
+      { "title": "System design", "text": "Queues, caching, scaling." }
+    ]
+  },
+  "write": {
+    "greeting": "Dear Kuldeep,",
+    "messagePlaceholder": "Write anything",
+    "fromLabel": "From",
+    "fromPlaceholder": "Your name",
+    "send": "Fold and send",
+    "doneHeading": "Folded and ready.",
+    "doneText": "One last step: send it from your email.",
+    "openGmail": "Open Gmail",
+    "openEmail": "Open my email",
+    "again": "Write another",
+    "heading": "Write to me",
+    "text": "About a role, a project, or a bug you’re stuck on.",
+    "resumeButton": "Read my resume",
+    "links": [
+      { "label": "Email", "value": "kuldeepgurjar2468@gmail.com", "href": "mailto:kuldeepgurjar2468@gmail.com" },
+      { "label": "GitHub", "value": "Kuldeep246", "href": "https://github.com/Kuldeep246" },
+      { "label": "LinkedIn", "value": "kuldeepsingh2468", "href": "https://www.linkedin.com/in/kuldeepsingh2468/" },
+      { "label": "LeetCode", "value": "kuldeep_88", "href": "https://leetcode.com/kuldeep_88/" }
+    ]
+  }
+}

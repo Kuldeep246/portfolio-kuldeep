@@ -1,0 +1,13 @@
+.icon {
+  display: block;
+  flex: 0 0 auto;
+  width: 34px;
+  height: 34px;
+}
+
+@media (max-width: 899.98px) {
+  .icon {
+    width: 32px;
+    height: 32px;
+  }
+}

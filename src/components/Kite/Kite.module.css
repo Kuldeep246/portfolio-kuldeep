@@ -1,0 +1,10 @@
+.kite {
+  min-width: 0;
+}
+
+@media (max-width: 899.98px) {
+  .kite {
+    width: 230px;
+    margin-left: -46px;
+  }
+}

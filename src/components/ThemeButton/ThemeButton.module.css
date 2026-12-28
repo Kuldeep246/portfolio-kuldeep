@@ -1,0 +1,13 @@
+.button {
+  width: 44px;
+  height: 44px;
+  padding: 9px;
+  border: 0;
+  background: none;
+  color: inherit;
+  cursor: pointer;
+}
+
+.icon {
+  display: block;
+}

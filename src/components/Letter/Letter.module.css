@@ -129,6 +129,13 @@
   text-decoration: none;
 }
 
+/* On a computer with no email app set up, a mailto link does nothing. Phones always have one. */
+@media not all and (hover: hover) and (pointer: fine) {
+  .openGmail {
+    display: none;
+  }
+}
+
 .again {
   border: 2px solid var(--ink);
   background: none;

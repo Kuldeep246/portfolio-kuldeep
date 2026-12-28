@@ -57,6 +57,8 @@ export async function open(browser, url, { layout, theme = 'light', reducedMotio
   page.on('pageerror', (e) => problems.push(String(e)));
   if (init) await page.addInitScript(init);
   await page.goto(url);
+  // The Gmail button is not in the reference
+  await page.addStyleTag({ content: 'a[href^="https://mail.google.com"]{display:none!important}' });
   await page.evaluate(() => document.fonts.ready);
   return { page, problems, close: () => context.close() };
 }

@@ -8,6 +8,9 @@ import styles from './Letter.module.css';
 import { LetterPaper } from './LetterPaper';
 import { useFlight } from './useFlight';
 
+/** Gmail answers with an error page when the address is longer than about 8000 characters. */
+const GMAIL_LIMIT = 7000;
+
 export function Letter() {
   const { write, profile } = content;
   const [step, setStep] = useState<'write' | 'fold' | 'sent'>('write');
@@ -16,6 +19,7 @@ export function Letter() {
 
   const box = useRef<HTMLDivElement>(null);
   const messageField = useRef<HTMLTextAreaElement>(null);
+  const gmailLink = useRef<HTMLAnchorElement>(null);
   const emailLink = useRef<HTMLAnchorElement>(null);
   const flying = useRef<HTMLDivElement>(null);
   const paper = useRef<FoldedPaperHandle>(null);
@@ -39,7 +43,9 @@ export function Letter() {
   useEffect(() => {
     const focused = document.activeElement;
     if (step === 'sent' && (focused === document.body || box.current?.contains(focused))) {
-      emailLink.current?.focus({ preventScroll: true });
+      // The Gmail link is hidden on phones
+      const link = gmailLink.current?.offsetParent ? gmailLink.current : emailLink.current;
+      link?.focus({ preventScroll: true });
     }
   }, [step]);
 
@@ -51,6 +57,8 @@ export function Letter() {
 
   const subject = encodeURIComponent(labels.mailSubject(from.trim()));
   const body = encodeURIComponent(`${write.greeting}\n\n${message}\n\n${from}`);
+  const to = encodeURIComponent(profile.email);
+  const gmail = `https://mail.google.com/mail/?view=cm&fs=1&to=${to}&su=${subject}&body=${body}`;
 
   return (
     <div ref={box} className={styles.letter} data-step={step}>
@@ -96,6 +104,17 @@ export function Letter() {
         <p className={styles.doneHeading}>{write.doneHeading}</p>
         <p className={styles.doneText}>{write.doneText}</p>
         <div className={styles.actions}>
+          {gmail.length <= GMAIL_LIMIT && (
+            <a
+              ref={gmailLink}
+              className={`${styles.openEmail} ${styles.openGmail}`}
+              href={gmail}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              {write.openGmail}
+            </a>
+          )}
           <a ref={emailLink} className={styles.openEmail} href={`mailto:${profile.email}?subject=${subject}&body=${body}`}>
             {write.openEmail}
           </a>

@@ -2,6 +2,8 @@
 
 A one-page site made of one folded sheet of paper. Vite, React, TypeScript and CSS modules. No UI or animation library.
 
+Live at https://portfolio-kuldeep-two.vercel.app/
+
 ## Run it
 
 Needs Node 22.12 or newer.
